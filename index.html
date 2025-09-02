@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio - Eddy Kalebo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="branding">
+                <h1><span class="highlight">EDDY KALEBO</span></h1>
+            </div>
+            <!-- Bouton menu mobile -->
+            <button id="menu-toggle" aria-label="Ouvrir le menu">
+                <span class="menu-icon"></span>
+            </button>
+            <!-- Overlay pour le menu mobile -->
+            <div id="menu-overlay"></div>
+            <!-- Menu principal -->
+            <nav>
+                <!-- Ajoutez le background du menu ici si vous voulez un effet spécial -->
+                <ul>
+                    <li><a href="#showcase">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#projects">Projets</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="showcase">
+        <div class="container">
+            <h1>Développeur Web Passionné</h1>
+            <p>Création de solutions web innovantes et performantes. Design graphique avec Photoshop</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="about">
+            <h2 class="section-title">À propos de moi</h2>
+            <!-- Remplacez 'https://via.placeholder.com/150' par le lien vers votre photo -->
+            <img src="home.png" alt="Photo de profil Eddy">
+            <p>
+                <!-- Écrivez une brève description sur vous, votre parcours, et vos ambitions. -->
+                Bonjour ! Je suis Eddy, un futur développeur et Ingenieur logiciel à l'UCB avec une passion pour la résolution de problèmes complexes et la création d'applications intuitives.
+                 Je fais de mon mieux pour avoir de l'expérience dans le développement front-end et back-end, et je suis toujours avide d'apprendre de nouvelles technologies nottament Kotlin et Flutter.
+                 Je suis aussi Designer graphique avec Photoshop et Canvas. 
+            </p>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Compétences</h2>
+            <ul>
+                <!-- Ajoutez ou supprimez des compétences selon votre profil -->
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>SQL</li>
+                <li>Git & GitHub</li>
+                <li>Photoshop</li>
+                <li>Canvas</li>
+                <li>Kotlin</li>
+            </ul>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Mes Projets</h2>
+            
+            <!-- Projet 1 -->
+            <article class="project">
+                <h3>CIMO_STORE</h3>
+                <p>
+                    Mon premier projet de site e-commerce pour la vente de marque Apple réalisé en react, typescript, NodeJS et MySQL, MongoDB .
+                </p>
+                <a href="https://cimostore-demo.vercel.app/" target="_blank">Voir le projet</a> | <a href="https://github.com/kesy-smith/cimostore" target="_blank">Code Source (GitHub)</a>
+            </article>
+
+            <!-- Projet 2 -->
+            <article class="project">
+                <h3>UCB_STORE</h3>
+                <p>
+                    Mon deuxième projet de site web pour la déposition des syllabus de l'UCB et aussi tu peux lire et télécharger le syllabus de votre faculté seulemetn le sylabus déjà
+                     publier le site est fait en HTML, CSS, JavaScript, MySQL et PHP pour le back-end.
+                </p>
+                <a href="#" target="_blank">Voir le projet</a> | <a href="#" target="_blank">Code Source (GitHub)</a>
+            </article>
+
+            <!-- Projet 3 -->
+            <article class="project">
+                <h3>Méteo_BK</h3>
+                <p>
+                    c'est comme le premier projet mais en plus simple c'est une application de méteo fait en React et l'API de Google weather.
+                </p>
+                <a href="https://meteo-bk-kesy.vercel.app/" target="_blank">Voir le projet</a> | <a href="#" target="_blank">Code Source (GitHub)</a>
+            </article>
+            
+            <!-- Ajoutez plus d'articles de projet si nécessaire -->
+
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Contactez-moi</h2>
+            <p>
+                Je suis actuellement à la recherche de nouvelles opportunités. N'hésitez pas à me contacter !
+            </p>
+            <p>
+                Email : <a href="mailto:kesyeddy0@gmail.com">kesyeddy0@gmail.com</a>
+            </p>
+            <p>
+                LinkedIn : <a href="https://www.linkedin.com/in/eddykalebo" target="_blank">linkedin.com/in/eddykalebo</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>@Eddy Kalebo Etudiant de l'UCB &copy; 2025</p>
+        <script>
+        // Animation menu mobile
+        const menuToggle = document.getElementById('menu-toggle');
+        const nav = document.querySelector('nav');
+        const overlay = document.getElementById('menu-overlay');
+        menuToggle.addEventListener('click', function() {
+            nav.classList.toggle('open');
+            overlay.classList.toggle('active');
+        });
+        overlay.addEventListener('click', function() {
+            nav.classList.remove('open');
+            overlay.classList.remove('active');
+        });
+        </script>
+    </footer>
+</body>
+</html>

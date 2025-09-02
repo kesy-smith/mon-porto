@@ -1,0 +1,315 @@
+/* Style général */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+    color: #222;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+header {
+    background: linear-gradient(90deg, #0f2027, #2c5364);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: relative;
+    z-index: 10;
+}
+
+#branding h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+}
+
+.highlight {
+    color: #ffb347;
+    font-weight: bold;
+}
+
+nav {
+    position: relative;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2rem;
+    transition: background 0.5s;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+nav ul li a:hover {
+    background: #ffb347;
+    color: #222;
+    transform: scale(1.08);
+}
+
+/* Menu animation */
+nav ul li {
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: menuFadeIn 0.7s forwards;
+}
+nav ul li:nth-child(1) { animation-delay: 0.1s; }
+nav ul li:nth-child(2) { animation-delay: 0.2s; }
+nav ul li:nth-child(3) { animation-delay: 0.3s; }
+nav ul li:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes menuFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Ajoutez ici le background du menu */
+nav {
+    /* Pour changer le background du menu, modifiez la propriété ci-dessous */
+    background: rgba(44, 83, 100, 0.95); /* Exemple: bleu foncé semi-transparent */
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 4px 16px rgba(44,83,100,0.15);
+    transition: transform 0.4s cubic-bezier(.77,0,.18,1), opacity 0.3s;
+    position: relative;
+}
+
+/* Bouton menu mobile */
+#menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    z-index: 20;
+}
+#menu-toggle .menu-icon {
+    width: 32px;
+    height: 4px;
+    background: #ffb347;
+    display: block;
+    border-radius: 2px;
+    position: relative;
+}
+#menu-toggle .menu-icon::before, #menu-toggle .menu-icon::after {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 4px;
+    background: #ffb347;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+#menu-toggle .menu-icon::before {
+    top: -10px;
+}
+#menu-toggle .menu-icon::after {
+    top: 10px;
+}
+
+/* Overlay menu mobile */
+#menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(44,83,100,0.6);
+    z-index: 15;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+#menu-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Menu mobile ouvert */
+nav.open ul {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+nav ul {
+    pointer-events: auto;
+}
+
+nav.open {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+    #menu-toggle {
+        display: block;
+    }
+    nav ul {
+        flex-direction: column;
+        gap: 1rem;
+        background: rgba(44,83,100,0.98);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        border-radius: 0 0 16px 16px;
+        box-shadow: 0 4px 16px rgba(44,83,100,0.15);
+        transform: translateY(-40px);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.4s cubic-bezier(.77,0,.18,1), opacity 0.3s;
+    }
+    nav.open ul {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+    #menu-overlay {
+        display: block;
+    }
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    nav ul {
+        flex-direction: column;
+        gap: 1rem;
+        background: rgba(44,83,100,0.98);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        border-radius: 0 0 16px 16px;
+        box-shadow: 0 4px 16px rgba(44,83,100,0.15);
+    }
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Showcase section */
+#showcase {
+    background: linear-gradient(120deg, #ffb347 0%, #ffcc80 100%);
+    color: #222;
+    padding: 60px 0 40px 0;
+    text-align: center;
+    border-radius: 0 0 32px 32px;
+    box-shadow: 0 8px 32px rgba(255,179,71,0.08);
+}
+
+#showcase h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    color: #2c5364;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #ffb347;
+    display: inline-block;
+    padding-bottom: 0.3rem;
+}
+
+#about img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 16px rgba(44,83,100,0.12);
+}
+
+#skills ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+#skills li {
+    background: #ffb347;
+    color: #222;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(255,179,71,0.08);
+    margin-bottom: 0.5rem;
+}
+
+/* Ajoutez d'autres styles pour les sections projets et contact si besoin */
+
+/* Encadrement des projets */
+.project {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(44,83,100,0.10), 0 1.5px 0 #ffb347;
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+    margin-bottom: 2rem;
+    border-left: 6px solid #ffb347;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+.project:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 32px rgba(44,83,100,0.18), 0 2px 0 #ffb347;
+}
+.project h3 {
+    margin-top: 0;
+    color: #2c5364;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+.project p {
+    margin-bottom: 0.8rem;
+}
+.project a {
+    color: #ffb347;
+    font-weight: 500;
+    text-decoration: underline;
+    margin-right: 0.5rem;
+    transition: color 0.2s;
+}
+.project a:hover {
+    color: #2c5364;
+}
+
+/* Footer modernisé */
+footer {
+    background: linear-gradient(90deg, #2c5364 0%, #0f2027 100%);
+    color: #fff;
+    text-align: center;
+    padding: 2rem 0 1rem 0;
+    margin-top: 3rem;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -4px 24px rgba(44,83,100,0.10);
+    font-size: 1.1rem;
+    position: relative;
+}
+footer p {
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
